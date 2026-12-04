@@ -1,0 +1,24 @@
+# fly.toml app configuration file generated for addfdasfdsafdasfdasfdas6 on 2026-12-04T21:53:34Z
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'addfdasfdsafdasfdasfdas6'
+primary_region = 'iad'
+
+[deploy]
+  release_command = "Fix the failed Fly.io deployment 2438736 of the app addfdasfdsafdasfdasfdas6. It deployed commit ff214948c74c23089dc72b521470bbfd359abe07 of the GitHub repository PikaPichu2014/Addfdasfdsafdasfdasfdas6 (branch main). It was the app's first launch from that repository. Work in a checkout of that repository.  Every API call below needs a Fly.io token with access to addfdasfdsafdasfdasfdas6 in $FLY_API_TOKEN. Never print it, write it to a file or commit it. - If flyctl is installed and logged in (`fly auth whoami` succeeds), use its token: export FLY_API_TOKEN=\"$(fly auth token)\" - Otherwise, stop and ask me for a token before going further: a deploy token for the app, created at https://fly.io/apps/addfdasfdsafdasfdasfdas6/tokens or with `fly tokens create deploy -a addfdasfdsafdasfdasfdas6`, or a token for its organization, pikapichu2014, created at https://fly.io/dashboard/pikapichu2014/tokens or with `fly tokens create org pikapichu2014`. A read-only token is enough to find out what failed, but not to deploy or retry. Launching again (step 3) needs a token of a user in the pikapichu2014 organization, like flyctl's: org and deploy tokens can't link repositories.  The API is described at https://fly.io/openapi/deployments.json.  Steps: 1. Find out what failed. This Markdown brief has the failed step, the errors, the end of that step's log, the files Fly.io generated for the build, the repository settings and the last deployment that worked:     curl -s https://api.fly.io/api/v1/apps/addfdasfdsafdasfdasfdas6/deployments/2438736/diagnosis \\      -H \"Authorization: Bearer $FLY_API_TOKEN\"     For a step's whole log (build, deploy, ...), and the deployment's steps, errors and generated files as JSON:     curl -s \"https://api.fly.io/api/v1/apps/addfdasfdsafdasfdasfdas6/deployments/2438736/logs?step=build\" \\      -H \"Authorization: Bearer $FLY_API_TOKEN\" | jq -r '.data.lines[].message'    curl -s https://api.fly.io/api/v1/apps/addfdasfdsafdasfdasfdas6/deployments/2438736 \\      -H \"Authorization: Bearer $FLY_API_TOKEN\"     /logs and /diagnosis allow 30 requests a minute per app. 2. Decide where the fix goes.    - Build failures (Dockerfile, npm build, the detected plan, the fly.toml path or working directory): the fix is almost always in the repository. Reproduce it locally in the working directory from the brief (`docker build .`, `npm ci && npm run build`, or `fly deploy --build-only -a addfdasfdsafdasfdasfdas6`); the brief's `git diff <last good commit> <failed commit>` narrows down what changed.    - If the brief lists files Fly.io generated, the build used those and not only what's in the repository. Commit your own corrected copy at the same path: Fly.io uses the repository's file instead of generating one.    - Failures pulling the repository or setting up the deployer usually aren't caused by the code: don't change it, launch again (step 3). 3. Launch again. The first launch hasn't finished, so the API's deploy and retry aren't available yet. Push the fix to main. If the repository has a fly.toml with app = \"addfdasfdsafdasfdasfdas6\" (`fly launch --no-deploy` writes one), Fly.io deploys it as is; otherwise it detects a plan and generates the files again. Then:     curl -s -X POST https://api.fly.io/api/v1/apps/addfdasfdsafdasfdasfdas6/deployments/launch \\      -H \"Authorization: Bearer $FLY_API_TOKEN\" -H \"Content-Type: application/json\" \\      -d '{\"repository\": \"PikaPichu2014/Addfdasfdsafdasfdasfdas6\", \"branch\": \"main\"}'     On a 409 with action_required, show me its error and url, and launch again once I've done it. I can also retry from the deployment's page on fly.io.  4. Follow the new deployment until it finishes. ?wait=30 answers as soon as something changes, so repeat it while data.status is running:     curl -s \"https://api.fly.io/api/v1/apps/addfdasfdsafdasfdasfdas6/deployments/latest?wait=30\" \\      -H \"Authorization: Bearer $FLY_API_TOKEN\" | jq '.data | {id, status, current_step, commit: .git.commit, failure}'     After a push, check that commit is the one you pushed before trusting status: the deployment may not have started yet. If it fails again, go back to step 1 with its id. Once status is complete, tell me what you "
+  strategy = 'rolling'
+
+[http_service]
+  auto_start_machines = true
+  auto_stop_machines = true
+  force_https = true
+  internal_port = 8080
+  min_machines_running = 0
+  processes = ['app']
+
+[[vm]]
+  cpu_kind = 'performance'
+  cpus = 16
+  memory = '128gb'
